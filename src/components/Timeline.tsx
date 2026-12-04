@@ -1,16 +1,13 @@
 import type { TimelineItem } from '../types';
 import { LinkRow } from './ExtLink';
 
-/** A vertical path from earliest work to what comes next. Read top to bottom. */
+/** The path from earliest work to what comes next. Read top to bottom. */
 export function Timeline({ items }: { items: TimelineItem[] }) {
   return (
     <ol className="tl">
       {items.map((item) => (
         <li key={item.id} className={item.upcoming ? 'tl__item tl__item--next' : 'tl__item'}>
           <p className="tl__when">{item.when}</p>
-          <span className="tl__rail" aria-hidden="true">
-            <span className="tl__dot" />
-          </span>
           <div className="tl__body">
             <h3 className="tl__title">
               {item.workTitle ? <em>{item.isPaper ? `“${item.workTitle}”` : item.workTitle}</em> : item.title}

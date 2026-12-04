@@ -20,7 +20,7 @@ export function Publications() {
           </Section>
         )}
         <Section id="software" title="Open-source software">
-          <SoftwareList items={software} variant="list" />
+          <SoftwareList items={software} />
         </Section>
       </div>
     </>

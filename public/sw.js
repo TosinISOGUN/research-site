@@ -1,10 +1,10 @@
 // Service worker: lets the site be installed and keeps pages you have visited available offline.
 // Pages use the network first, so a deploy shows up on the next visit. Bump VERSION to clear old caches.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PAGES = `pages-${VERSION}`;
 const FILES = `files-${VERSION}`;
 
-const PAGE_URLS = ['./', 'research.html', 'publications.html', 'teaching.html', 'cv.html', 'contact.html'];
+const PAGE_URLS = ['./', 'about.html', 'research.html', 'results.html', 'publications.html', 'teaching.html', 'cv.html', 'contact.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

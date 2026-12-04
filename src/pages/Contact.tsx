@@ -10,7 +10,7 @@ export function Contact() {
         title="Contact"
         intro="If my work overlaps with yours, I would be glad to hear from you. Email is the best way to reach me."
       />
-      <div className="page-body">
+      <div className="contact">
         <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>

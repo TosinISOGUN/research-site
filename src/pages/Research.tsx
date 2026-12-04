@@ -3,19 +3,14 @@ import { timeline } from '../data/timeline';
 import { PageHeader } from '../components/Layout';
 import { Section } from '../components/Section';
 import { Timeline } from '../components/Timeline';
-import { Results } from '../components/Results';
-import { results } from '../data/results';
 
 export function Research() {
   return (
     <>
-      <PageHeader
-        title="Research"
-        intro="The question I want to pursue next, and the work that led me to it."
-      />
+      <PageHeader title="Research" intro="The question I want to pursue next, and the work that led me to it." />
       <div className="page-body">
         <Section id="direction" title="Research direction">
-          <h3 className="subhead">{researchDirection.title}</h3>
+          <h3 className="statement">{researchDirection.title}</h3>
           <p>{researchDirection.summary}</p>
           <h3 className="subhead">Questions I want to answer</h3>
           <ul className="bullets">
@@ -32,16 +27,19 @@ export function Research() {
               </div>
             ))}
           </dl>
-          <ul className="chips" aria-label="Keywords">
+          <ul className="keywords" aria-label="Keywords">
             {researchDirection.keywords.map((k) => (
               <li key={k}>{k}</li>
             ))}
           </ul>
         </Section>
 
+        {/* Kept under the old #results address so earlier links still land somewhere useful. */}
         <Section id="results" title="Selected results">
-          <p className="muted">Figures and tables from my published paper and my thesis manuscript.</p>
-          <Results items={results} />
+          <p>Figures and tables from my published paper and my thesis manuscript.</p>
+          <a className="button" href="results.html">
+            View results
+          </a>
         </Section>
 
         <Section id="path" title="Research path">

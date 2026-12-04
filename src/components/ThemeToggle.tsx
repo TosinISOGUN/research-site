@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
 
-const META_COLOUR: Record<Theme, string> = { light: '#F6F7F3', dark: '#0D1310' };
+const META_COLOUR: Record<Theme, string> = { light: '#F7F9FC', dark: '#0A0F1E' };
 
 /** Moon and sun buttons are both rendered; CSS shows the right one for the current theme, so the
  *  pre-rendered HTML needs no knowledge of the visitor's choice. */

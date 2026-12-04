@@ -10,7 +10,7 @@ export const results: WorkResults[] = [
     summary:
       'Each environmental observation is classified on the device and scored for severity, uncertainty, novelty and information age. A controller uses that score and the radio link state to decide whether to transmit, and with how much radio robustness. The evaluation is computational: a real weekly CO₂ time series, with the radio modelled over 300 simulated link realizations.',
     source:
-      'Figures and tables from Nnaji, Isogun, Wanisi and Dominic (2026), ISA Journal of Engineering and Technology 3(5), 50–68, published under CC BY-NC 4.0.',
+      'Figures and tables from Nnaji, Isogun, Wanisi and Dominic (2026), ISA Journal of Engineering and Technology 3(5), 50-68, published under CC BY-NC 4.0.',
     figures: [
       {
         src: 'images/figures/tinyml-architecture.jpg',
@@ -40,7 +40,7 @@ export const results: WorkResults[] = [
           ['Tiny 1-D CNN', '82.69', '78.59', '4.03'],
         ],
         highlightRow: 1,
-        note: 'The Random Forest was selected. Its 95% bootstrap interval for accuracy was 86.57–93.13%.',
+        note: 'The Random Forest was selected. Its 95% bootstrap interval for accuracy was 86.57 to 93.13%.',
       },
       {
         caption: 'Table 2. Communication and modelled RF performance (means over 300 link realizations).',

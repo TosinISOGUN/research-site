@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { profile } from '../data/profile';
-import { HOME_HREF, NAV, type PageKey } from '../site';
+import { HOME_HREF, NAV, type NavLink, type PageKey } from '../site';
 import { ThemeToggle } from './ThemeToggle';
 import { SocialLinks } from './SocialLinks';
 
@@ -30,27 +29,26 @@ export function Header({ current }: { current: PageKey }) {
     };
   }, [open]);
 
-  const links = NAV.map((link) => (
+  const item = (link: NavLink) => (
     <li key={link.key}>
       <a href={link.href} aria-current={current === link.key ? 'page' : undefined}>
         {link.label}
       </a>
     </li>
-  ));
+  );
 
-  // The mobile menu sits outside <header>: the header's backdrop blur would otherwise
-  // trap the fixed-position panel inside the header's own box.
+  // The mobile menu sits outside <header> so that its fixed panel is positioned against the window.
   return (
     <>
-    <header className="header">
-      <div className="header__inner container">
-        <a className="brand" href={HOME_HREF} aria-current={current === 'home' ? 'page' : undefined}>
-          <span className="brand__name">{profile.name}</span>
-        </a>
+      <header className="header">
+        <div className="header__inner container">
+          {/* Narrow screens only: wide screens show Home as the first link in the row. */}
+          <a className="home-link" href={HOME_HREF} aria-current={current === 'home' ? 'page' : undefined}>
+            Home
+          </a>
 
-        <div className="header__right">
           <nav className="nav" aria-label="Main">
-            <ul>{links}</ul>
+            <ul>{NAV.map(item)}</ul>
           </nav>
 
           <ThemeToggle />
@@ -68,18 +66,12 @@ export function Header({ current }: { current: PageKey }) {
             <span className="menu-button__bar" />
           </button>
         </div>
-      </div>
-    </header>
+      </header>
 
       <div id="mobile-menu" className="mobile-menu" hidden={!open}>
-        <nav className="container" aria-label="Main">
+        <nav className="container" aria-label="All pages">
           <ul>
-            <li>
-              <a href={HOME_HREF} aria-current={current === 'home' ? 'page' : undefined}>
-                Home
-              </a>
-            </li>
-            {links}
+            {NAV.map(item)}
           </ul>
           <SocialLinks className="mobile-menu__social" />
         </nav>
