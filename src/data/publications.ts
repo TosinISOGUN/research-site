@@ -7,7 +7,7 @@ export const publications: Publication[] = [
     title:
       'Value-Aware RF-Enabled TinyML Embedded Architecture for Intelligent Environmental Monitoring in Resource-Constrained Environments: A Computational Experimental Evaluation',
     authors: ['Nnaji Kelechi Timothy', 'Oluwatomisin Isogun', 'Chi Mac-Braine Wanisi', 'Edeh Chukwuemeka Dominic'],
-    venue: 'ISA Journal of Engineering and Technology (ISAJET), 3(5), 50–68',
+    venue: 'ISA Journal of Engineering and Technology (ISAJET), 3(5), 50-68',
     year: 2026,
     status: 'published',
     note: 'Open access (CC BY-NC 4.0). Received 10 August 2026, accepted 2 October 2026, published 13 October 2026.',

@@ -15,10 +15,9 @@ export function CV() {
             <a
               className="button button--primary"
               href={asset(profile.cvUrl)}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
             >
-              View CV (PDF)
+              Download CV
             </a>
           </div>
         ) : import.meta.env.DEV ? (
@@ -41,7 +40,7 @@ export function CV() {
               <div key={group.title}>
                 <dt>{group.title}</dt>
                 <dd>
-                  <ul className="chips">
+                  <ul className="inline-list">
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}

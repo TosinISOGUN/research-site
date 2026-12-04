@@ -3,35 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Publications | Oluwatomisin Isogun</title>
-    <meta name="description" content="Peer-reviewed publications and manuscripts by Oluwatomisin Isogun." />
+    <title>Publications and Code | Oluwatomisin Isogun</title>
+    <meta name="description" content="A peer-reviewed paper on value-aware TinyML, a vehicle speed estimation manuscript and their open-source code, by Oluwatomisin Isogun." />
     <meta name="author" content="Oluwatomisin Isogun" />
-    <meta property="og:title" content="Publications | Oluwatomisin Isogun" />
-    <meta property="og:description" content="Peer-reviewed publications and manuscripts by Oluwatomisin Isogun." />
+    <meta property="og:title" content="Publications and Code | Oluwatomisin Isogun" />
+    <meta property="og:description" content="A peer-reviewed paper on value-aware TinyML, a vehicle speed estimation manuscript and their open-source code, by Oluwatomisin Isogun." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="%VITE_SITE_URL%publications.html" />
     <meta property="og:url" content="%VITE_SITE_URL%publications.html" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Oluwatomisin Isogun" />
-    <meta property="og:image" content="%VITE_SITE_URL%images/share/publications.png" />
+    <meta property="og:image" content="%VITE_SITE_URL%images/share/publications.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Bar chart comparing four communication strategies, beside the page title Publications and the name Oluwatomisin Isogun" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F6F7F3" />
+    <meta name="theme-color" content="#F7F9FC" />
     <script>
       // Light is the default. Apply a saved dark choice before first paint so the page does not flash.
       try {
         if (localStorage.getItem('theme') === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0D1310');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0A0F1E');
         }
       } catch (e) {}
     </script>
     <style>
       /* Paint the page background dark straight away, before the stylesheet loads, so moving between
          pages in dark mode never shows a flash of the light default. */
-      html[data-theme='dark'] { background: #0d1310; color-scheme: dark; }
+      html[data-theme='dark'] { background: #0a0f1e; color-scheme: dark; }
     </style>
+    <link rel="preload" href="./node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
     <link rel="icon" href="favicon.ico" sizes="48x48 96x96 192x192" />
     <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png" />
@@ -61,6 +64,41 @@
         "license": "https://creativecommons.org/licenses/by-nc/4.0/",
         "sameAs": "https://doi.org/10.5281/zenodo.23337367",
         "url": "https://doi.org/10.5281/zenodo.23337367"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "VoI-TinyML-RF",
+            "description": "Reference implementation of the computational experiment in the value-aware TinyML paper.",
+            "codeRepository": "https://github.com/TosinISOGUN/VoI-TinyML-RF",
+            "sameAs": "https://doi.org/10.5281/zenodo.23478035",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@type": "Person",
+              "@id": "%VITE_SITE_URL%#person",
+              "name": "Oluwatomisin Isogun"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "traffic-speed-homography",
+            "description": "Vehicle speed estimation from traffic video with perspective correction.",
+            "codeRepository": "https://github.com/TosinISOGUN/traffic-speed-homography",
+            "sameAs": "https://doi.org/10.5281/zenodo.23478205",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/license/mit",
+            "author": {
+              "@type": "Person",
+              "@id": "%VITE_SITE_URL%#person",
+              "name": "Oluwatomisin Isogun"
+            }
+          }
+        ]
       }
     </script>
   </head>

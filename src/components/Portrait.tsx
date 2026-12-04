@@ -10,12 +10,12 @@ function initials(name: string): string {
     .join('');
 }
 
-/** Your photo if `profile.photo` is set, otherwise your initials. */
+/** Your photo, cropped square, if `profile.photo` is set; otherwise your initials. */
 export function Portrait({ className = '' }: { className?: string }) {
   return (
     <div className={`portrait ${className}`}>
       {profile.photo ? (
-        <img src={asset(profile.photo)} alt={`Portrait of ${profile.name}`} width={480} height={600} />
+        <img src={asset(profile.photo)} alt={`Portrait of ${profile.name}`} width={446} height={484} />
       ) : (
         <span className="portrait__initials" aria-hidden="true">
           {initials(profile.name)}

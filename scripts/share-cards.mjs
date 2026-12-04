@@ -1,5 +1,5 @@
-// Draws the 1200x630 link-preview image for each inner page into public/images/share/.
-// The home page keeps its own card, public/images/og-card.png.
+// Draws the 1200x630 link-preview images: one per inner page into public/images/share/, and the
+// home page card at public/images/og-card.png.
 //
 // Not part of `npm run build`: the images are committed, so re-run this only when the wording below
 // or the portrait changes. It needs puppeteer-core and a local Chrome or Edge:
@@ -19,13 +19,35 @@ if (!chrome) throw new Error('Set CHROME to the path of a Chrome or Edge executa
 
 const file = (p) => pathToFileURL(resolve(p)).href;
 const fonts = {
-  serif: file('node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2'),
-  sans: file('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'),
+  display: file('node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2'),
+  sans: file('node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2'),
 };
 const portrait = file('src/files/Photograph - Oluwatomisin Isogun.jpg');
 
 // `visual` is either 'portrait' or a figure from public/images/figures.
 const cards = [
+  {
+    name: 'home',
+    out: 'public/images/og-card.png',
+    title: 'Home',
+    lines: 'Oluwatomisin<br>Isogun',
+    text: 'Computer science graduate and researcher working on TinyML, computer vision and time-series modelling.',
+    visual: 'portrait',
+  },
+  {
+    name: 'about',
+    title: 'About',
+    lines: 'About',
+    text: 'Background, research interests and what comes next.',
+    visual: 'portrait',
+  },
+  {
+    name: 'results',
+    title: 'Results',
+    lines: 'Results',
+    text: 'Figures and tables from a published paper and a thesis manuscript.',
+    visual: 'speed-estimation-output.jpg',
+  },
   {
     name: 'research',
     title: 'Research',
@@ -58,7 +80,7 @@ const cards = [
     name: 'contact',
     title: 'Contact',
     lines: 'Contact',
-    text: 'Applying for 2027 entry to MSc programmes and to PhD programmes that admit from a bachelor’s degree.',
+    text: 'Open to thesis-based MSc programmes and to PhD programmes.',
     visual: 'portrait',
   },
 ];
@@ -69,25 +91,26 @@ function html(card) {
       ? `<div class="portrait"><img src="${portrait}"></div>`
       : `<div class="figure"><img src="${file(`public/images/figures/${card.visual}`)}"></div>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:'Instrument Serif';src:url('${fonts.serif}') format('woff2');}
-@font-face{font-family:'Geist';src:url('${fonts.sans}') format('woff2');font-weight:100 900;}
+@font-face{font-family:'Newsreader';src:url('${fonts.display}') format('woff2');font-weight:200 800;}
+@font-face{font-family:'Source Sans 3';src:url('${fonts.sans}') format('woff2');font-weight:200 900;}
 *{box-sizing:border-box}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{background:#f6f7f3;color:#121a16;font-family:'Geist',sans-serif;position:relative}
-.accent{position:absolute;left:0;top:0;bottom:0;width:14px;background:#1d5c4a}
+body{background:#f7f9fc;color:#0e1626;font-family:'Source Sans 3',sans-serif;position:relative}
+.accent{position:absolute;left:0;top:0;bottom:0;width:14px;background:#1f46d8}
 .text{position:absolute;left:92px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center}
-.kicker{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#1d5c4a;font-weight:600;margin-bottom:26px}
-.title{font-family:'Instrument Serif',serif;font-weight:400;font-size:112px;line-height:.98;letter-spacing:-.02em;margin:0 0 34px}
-.tag{font-size:30px;line-height:1.4;color:#5a665f;margin:0;max-width:560px}
-.url{position:absolute;left:92px;bottom:46px;font-size:22px;color:#5a665f}
-.portrait{position:absolute;right:92px;top:115px;width:400px;height:400px;border-radius:50%;overflow:hidden;background:#eaefe9;box-shadow:0 0 0 10px #f6f7f3,0 0 0 14px #1d5c4a}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 8%}
-.figure{position:absolute;right:70px;top:50%;width:440px;transform:translateY(-50%);padding:14px;border:1px solid #dde3dc;border-radius:14px;background:#fff;box-shadow:0 18px 40px rgba(18,26,22,.12)}
+.kicker{font-family:'Newsreader';font-size:32px;color:#1f46d8;font-weight:700;margin-bottom:26px}
+.title{font-family:'Newsreader';font-weight:700;font-size:100px;line-height:.98;letter-spacing:-.035em;margin:0 0 34px}
+.tag{font-size:32px;line-height:1.4;color:#4d5a72;margin:0;max-width:560px}
+.url{position:absolute;left:92px;bottom:46px;font-size:22px;color:#4d5a72}
+.portrait{position:absolute;right:92px;top:115px;width:400px;height:400px;overflow:hidden;border-radius:32px;background:#e9eefa}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.figure{position:absolute;right:70px;top:50%;width:440px;transform:translateY(-50%);padding:14px;border:1px solid #0e1626;background:#fff}
 .figure img{display:block;width:100%;height:auto}
-</style></head><body>
+.home .title{font-size:86px}
+</style></head><body class="${card.name}">
 <div class="accent"></div>
 <div class="text">
-  <div class="kicker">Oluwatomisin Isogun</div>
+  <div class="kicker">${card.name === 'home' ? 'Research website' : 'Oluwatomisin Isogun'}</div>
   <h1 class="title">${card.lines}</h1>
   <p class="tag">${card.text}</p>
 </div>
@@ -108,7 +131,7 @@ for (const card of cards) {
   writeFileSync(source, html(card));
   await page.goto(pathToFileURL(source).href, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
-  const out = `public/images/share/${card.name}.png`;
+  const out = card.out ?? `public/images/share/${card.name}.png`;
   await page.screenshot({ path: out, type: 'png', clip: { x: 0, y: 0, width: 1200, height: 630 } });
   console.log('wrote', out);
 }

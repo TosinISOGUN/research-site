@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { ResultFigure, ResultTable, WorkResults } from '../types';
 import { asset } from '../lib';
 import { LinkRow } from './ExtLink';
@@ -68,23 +68,24 @@ function DataTable({ table }: { table: ResultTable }) {
   );
 }
 
-/** Selected figures and tables for each piece of work. */
-export function Results({ items }: { items: WorkResults[] }) {
+/** Selected figures and tables for each piece of work. `after` adds something under one work's figures. */
+export function Results({ items, after }: { items: WorkResults[]; after?: Record<string, ReactNode> }) {
   return (
-    <div className="results">
+    <div>
       {items.map((w) => (
-        <article key={w.id} className="results__work" aria-labelledby={`${w.id}-title`}>
-          <h3 id={`${w.id}-title`} className="results__title">
-            <em>“{w.title}”</em>
-          </h3>
+        <article key={w.id} id={w.id} className="work" aria-labelledby={`${w.id}-title`}>
+          <h2 id={`${w.id}-title`} className="work__title">
+            “{w.title}”
+          </h2>
           <p>{w.summary}</p>
           {w.figures.map((f) => (
             <Figure key={f.src} figure={f} />
           ))}
+          {after?.[w.id]}
           {w.tables.map((t) => (
             <DataTable key={t.caption} table={t} />
           ))}
-          <p className="results__source">{w.source}</p>
+          <p className="work__source">{w.source}</p>
           <LinkRow links={w.links} />
         </article>
       ))}

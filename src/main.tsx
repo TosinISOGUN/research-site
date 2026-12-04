@@ -1,8 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/geist';
+import './fonts.css';
 import './styles.css';
 import type { PageKey } from './site';
 import { Layout } from './components/Layout';

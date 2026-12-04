@@ -8,7 +8,9 @@ import { loadEnv } from 'vite';
 
 const PAGES = [
   { file: 'index.html', key: 'home', path: '' },
+  { file: 'about.html', key: 'about', path: 'about.html' },
   { file: 'research.html', key: 'research', path: 'research.html' },
+  { file: 'results.html', key: 'results', path: 'results.html' },
   { file: 'publications.html', key: 'publications', path: 'publications.html' },
   { file: 'teaching.html', key: 'teaching', path: 'teaching.html' },
   { file: 'cv.html', key: 'cv', path: 'cv.html' },

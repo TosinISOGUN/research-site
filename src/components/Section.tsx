@@ -12,7 +12,7 @@ export function Section({ id, title, children }: Props) {
       <h2 id={`${id}-title`} className="section__title">
         {title}
       </h2>
-      {children}
+      <div className="section__body">{children}</div>
     </section>
   );
 }

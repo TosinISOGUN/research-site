@@ -6,7 +6,7 @@ export const education: Entry[] = [
     title: 'B.Tech. Computer Science',
     subtitle: 'Olusegun Agagu University of Science and Technology (OAUSTECH), Ondo, Nigeria',
     when: '2018 to 2024',
-    summary: 'CGPA 4.09/5.00 (3.53/4.00 equivalent), top 1% of the graduating class.',
+    summary: 'CGPA 4.09/5.00 (3.53/4.00 equivalent).',
     highlights: [
       'Thesis: “Enhancing Vehicle Speed Estimation Accuracy Using Computer Vision”, supervised by Dr. Modupe Agagu.',
     ],
@@ -94,7 +94,6 @@ export const achievements: Achievement[] = [
     link: certificate('aspire-leaders-program.png'),
   },
   { year: '2026', text: 'Asherkine 2026 TS Academy Tech Scholarship.' },
-  { year: '2024', text: 'Graduated in the top 1% of the Computer Science class (CGPA 4.09/5.00).' },
   { year: '2022', text: 'ALX Mastercard School of Software Engineering Scholarship.' },
   { year: 'Member', text: 'International Consortium of Research Staff Associations (ICORSA).' },
 ];
